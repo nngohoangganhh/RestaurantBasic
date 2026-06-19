@@ -2,7 +2,7 @@ package com.example.restaurant.service.impl;
 
 import com.example.restaurant.dto.tableRestaurant.TableRestaurantRequest;
 import com.example.restaurant.dto.tableRestaurant.TableRestaurantResponse;
-import com.example.restaurant.entity.Category;
+import com.example.restaurant.dto.tableRestaurant.UpdateStatusRequest;
 import com.example.restaurant.entity.TableRestaurant;
 import com.example.restaurant.entity.enums.TableStatus;
 import com.example.restaurant.exception.ResourceAlreadyExistsException;
@@ -39,7 +39,7 @@ public class TableRestaurantServiceImpl implements TableRestaurantService {
     @Override
     public TableRestaurantResponse createTable(TableRestaurantRequest request) {
         if (tableRepository.existsByTableNumber(request.getTableNumber())) {
-            throw new ResourceAlreadyExistsException("bàn không còn nữa");
+            throw new ResourceAlreadyExistsException("số bàn đã tồn tại ");
         }
         TableRestaurant table = new TableRestaurant();
         table.setTableNumber(request.getTableNumber());
@@ -50,7 +50,8 @@ public class TableRestaurantServiceImpl implements TableRestaurantService {
     }
 
     @Override
-    public TableRestaurantResponse updateTable(TableRestaurantRequest request, UUID id) {
+    public TableRestaurantResponse updateStatus(UpdateStatusRequest request, UUID id) {
+
         TableRestaurant table =
                 tableRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(id));
         table.setStatus(request.getStatus());

@@ -1,9 +1,8 @@
 package com.example.restaurant.service;
 
-import com.example.restaurant.dto.category.CategoryRequest;
-import com.example.restaurant.dto.category.CategoryResponse;
 import com.example.restaurant.dto.tableRestaurant.TableRestaurantRequest;
 import com.example.restaurant.dto.tableRestaurant.TableRestaurantResponse;
+import com.example.restaurant.dto.tableRestaurant.UpdateStatusRequest;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,8 +14,7 @@ public interface TableRestaurantService {
 
      TableRestaurantResponse createTable(TableRestaurantRequest request);
 
-     TableRestaurantResponse updateTable(TableRestaurantRequest request, UUID id);
-
+    TableRestaurantResponse updateStatus(UpdateStatusRequest request, UUID id);
 
 
 }

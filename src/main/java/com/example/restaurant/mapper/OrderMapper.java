@@ -1,4 +1,6 @@
 package com.example.restaurant.mapper;
 
-public class OrderMapper
-{}
+import org.springframework.stereotype.Component;
+
+@Component
+public class OrderMapper {}
