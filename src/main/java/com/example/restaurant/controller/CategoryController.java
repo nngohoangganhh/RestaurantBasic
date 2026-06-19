@@ -21,7 +21,7 @@ public class CategoryController {
     private final CategoryServiceImpl categoryServiceImpl;
 
     @GetMapping("/categories")
-    public List<Category> getCategory() {
+    public List<CategoryResponse> getCategory() {
         return categoryServiceImpl.getCategory();
     }
 

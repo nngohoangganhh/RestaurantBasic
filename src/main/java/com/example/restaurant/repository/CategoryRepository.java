@@ -12,4 +12,6 @@ import java.util.UUID;
 @Repository
 public interface CategoryRepository extends JpaRepository<Category, UUID> {
     boolean existsByName(@NotBlank(message = "Tên danh mục không được trống") String name);
+
+    boolean existsByNameAndIdNot(String name, UUID id);
 }

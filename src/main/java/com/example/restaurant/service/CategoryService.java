@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface CategoryService {
-    List<Category> getCategory();
+    List<CategoryResponse> getCategory();
 
     CategoryResponse createCategory(CategoryRequest request);
 

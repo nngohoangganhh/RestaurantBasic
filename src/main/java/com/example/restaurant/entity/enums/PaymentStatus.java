@@ -1,6 +1,7 @@
 package com.example.restaurant.entity.enums;
 
-public enum PaymentStatus {
+public enum
+PaymentStatus {
     PENDING,
     SUCCESS,
     FAILED,

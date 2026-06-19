@@ -19,4 +19,5 @@ public class OrderMenuServiceImpl implements OrderMenuService {
     public List<OrderMenu> getOrderMenu() {
         return orderMenuRespsitory.findAll();
     }
+
 }

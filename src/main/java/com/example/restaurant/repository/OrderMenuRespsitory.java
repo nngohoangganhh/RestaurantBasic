@@ -9,3 +9,4 @@ import java.util.UUID;
 
 @Repository
 public interface OrderMenuRespsitory extends JpaRepository<OrderMenu, UUID> {}
+

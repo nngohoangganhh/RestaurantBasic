@@ -29,9 +29,6 @@ public class Menu extends BaseEntity {
     @Column(name = "price")
     private double price;
 
-    @Column(name = "category")
-    private String category;
-
     @Column(name = "available")
     private boolean available;
 
