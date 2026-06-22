@@ -27,11 +27,15 @@ public class MenuServiceImpl implements MenuService {
     private final MenuRepository menuRepository;
     private final MenuMapper menuMapper;
 
+    //tất cả menu
     @Override
     public List<MenuResponse> getMenu() {
-        return menuRepository.findAll().stream().map(menuMapper::toResponse).toList();
+        return menuRepository.findAll()
+                .stream()
+                .map(menuMapper::toResponse)
+                .toList();
     }
-
+    //tạo menu
     @Override
     public MenuResponse createMenu(MenuRequest request) {
         if (menuRepository.existsByName(request.getName()))
@@ -45,7 +49,7 @@ public class MenuServiceImpl implements MenuService {
 
         return menuMapper.toResponse(menuSaved);
     }
-
+    // cập nhật
     @Override
     public MenuResponse updateMenu(MenuRequest request, UUID id) {
         Menu menu =
@@ -61,7 +65,7 @@ public class MenuServiceImpl implements MenuService {
         Menu saved = menuRepository.save(menu);
         return menuMapper.toResponse(saved);
     }
-
+    // xóa menu
     @Override
     public void deleteMenu(UUID id) {
         if (!menuRepository.existsById(id)) {
