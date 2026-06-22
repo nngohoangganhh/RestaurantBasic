@@ -35,4 +35,5 @@ public class Order extends BaseEntity {
 
     @Column(name = "closed_at")
     private LocalDateTime closedAt;
+
 }

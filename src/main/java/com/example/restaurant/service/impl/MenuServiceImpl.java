@@ -42,7 +42,7 @@ public class MenuServiceImpl implements MenuService {
         menu.setName(request.getName());
         menu.setPrice(request.getPrice());
         menu.setDescription(request.getDescription());
-        menu.setAvailable(request.isAvailable());
+        menu.setAvailable(request.getAvailable());
         Menu menuSaved = menuRepository.save(menu);
 
         return menuMapper.toResponse(menuSaved);

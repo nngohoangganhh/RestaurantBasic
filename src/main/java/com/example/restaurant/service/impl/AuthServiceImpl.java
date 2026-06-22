@@ -2,7 +2,7 @@ package com.example.restaurant.service.impl;
 
 import com.example.restaurant.entity.Role;
 import com.example.restaurant.repository.RoleRepository;
-import com.example.restaurant.service.RoleService;
+import com.example.restaurant.service.AuthService;
 
 import lombok.AllArgsConstructor;
 
@@ -12,7 +12,7 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
-public class RoleServiceImpl implements RoleService {
+public class AuthServiceImpl implements AuthService {
     private final RoleRepository roleRepository;
 
     @Override

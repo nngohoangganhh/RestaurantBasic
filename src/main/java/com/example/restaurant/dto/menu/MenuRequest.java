@@ -11,7 +11,7 @@ public class MenuRequest {
     private double price;
     private String imageUrl;
     private String category;
-    private boolean available;
+    private Boolean available;
 }
 
 
