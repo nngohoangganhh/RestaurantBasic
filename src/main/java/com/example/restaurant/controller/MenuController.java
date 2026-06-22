@@ -2,7 +2,6 @@ package com.example.restaurant.controller;
 
 import com.example.restaurant.dto.menu.MenuRequest;
 import com.example.restaurant.dto.menu.MenuResponse;
-import com.example.restaurant.entity.Menu;
 import com.example.restaurant.service.impl.MenuServiceImpl;
 
 import lombok.AllArgsConstructor;

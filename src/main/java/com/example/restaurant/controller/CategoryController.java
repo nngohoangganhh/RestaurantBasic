@@ -2,7 +2,6 @@ package com.example.restaurant.controller;
 
 import com.example.restaurant.dto.category.CategoryRequest;
 import com.example.restaurant.dto.category.CategoryResponse;
-import com.example.restaurant.entity.Category;
 import com.example.restaurant.service.impl.CategoryServiceImpl;
 
 import jakarta.validation.Valid;

@@ -11,9 +11,7 @@ import com.example.restaurant.service.MenuService;
 
 import lombok.AllArgsConstructor;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -53,7 +51,7 @@ public class MenuServiceImpl implements MenuService {
     @Override
     public MenuResponse updateMenu(MenuRequest request, UUID id) {
         Menu menu =
-                menuRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(id));
+                menuRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Menu", id));
 
         if (menuRepository.existsByNameAndIdNot(request.getName(), id)) {
             throw new ResourceAlreadyExistsException("Tên menu đã tồn tại");
@@ -69,7 +67,7 @@ public class MenuServiceImpl implements MenuService {
     @Override
     public void deleteMenu(UUID id) {
         if (!menuRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Không tìm thấy menu");
+            throw new ResourceNotFoundException("Menu", id);
         }
         menuRepository.deleteById(id);
     }

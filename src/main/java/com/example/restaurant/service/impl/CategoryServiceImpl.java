@@ -52,7 +52,7 @@ public class CategoryServiceImpl implements CategoryService {
         Category category =
                 categoryRepository
                         .findById(id)
-                        .orElseThrow(() -> new ResourceNotFoundException(id));
+                        .orElseThrow(() -> new ResourceNotFoundException("Category", id));
         String name = request.getName().trim();
         if (categoryRepository.existsByNameAndIdNot(name, id)) {
             throw new ResourceAlreadyExistsException("Tên category đã tồn tại");
@@ -71,7 +71,7 @@ public class CategoryServiceImpl implements CategoryService {
         Category category =
                 categoryRepository
                         .findById(id)
-                        .orElseThrow(() -> new ResourceNotFoundException(id));
+                        .orElseThrow(() -> new ResourceNotFoundException("Category", id));
         categoryRepository.delete(category);
     }
 }

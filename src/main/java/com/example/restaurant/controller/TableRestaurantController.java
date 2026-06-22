@@ -3,8 +3,6 @@ package com.example.restaurant.controller;
 import com.example.restaurant.dto.tableRestaurant.TableRestaurantRequest;
 import com.example.restaurant.dto.tableRestaurant.TableRestaurantResponse;
 import com.example.restaurant.dto.tableRestaurant.UpdateStatusRequest;
-import com.example.restaurant.repository.TableRestaurantRepository;
-import com.example.restaurant.service.TableRestaurantService;
 import com.example.restaurant.service.impl.TableRestaurantServiceImpl;
 
 import jakarta.validation.Valid;
@@ -26,8 +24,9 @@ public class TableRestaurantController {
     public List<TableRestaurantResponse> getTableRestaurant() {
         return tableRestaurantServiceImpl.getTableRestaurant();
     }
-    @GetMapping("/table")
-    public TableRestaurantResponse findTable( @PathVariable UUID id){
+
+    @GetMapping("/table/{id}")
+    public TableRestaurantResponse findTable(@PathVariable UUID id) {
         return tableRestaurantServiceImpl.findTable(id);
     }
     @PostMapping("/table")

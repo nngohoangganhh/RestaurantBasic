@@ -28,12 +28,12 @@ public class TableRestaurantServiceImpl implements TableRestaurantService {
     public List<TableRestaurantResponse> getTableRestaurant() {
         return tableRepository.findAll().stream()
                 .map(tableRestaurantMapper::toResponse)
-                // .map(tableRestaurant -> tableRestaurantMapper.toResponse(tableRestaurant))
+                //.map(tableRestaurant -> tableRestaurantMapper.toResponse(tableRestaurant))
                 .toList();
     }
     @Override
     public TableRestaurantResponse findTable(UUID id){
-       TableRestaurant table = tableRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException(id));
+       TableRestaurant table = tableRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Table", id));
        return tableRestaurantMapper.toResponse(table);
     }
     @Override
@@ -53,7 +53,7 @@ public class TableRestaurantServiceImpl implements TableRestaurantService {
     public TableRestaurantResponse updateStatus(UpdateStatusRequest request, UUID id) {
 
         TableRestaurant table =
-                tableRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(id));
+                tableRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Table", id));
         table.setStatus(request.getStatus());
         tableRepository.save(table);
         return tableRestaurantMapper.toResponse(table);
