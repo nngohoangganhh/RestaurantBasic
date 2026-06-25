@@ -1,6 +1,6 @@
 package com.example.restaurant.entity;
 
-import com.example.restaurant.entity.enums.TableStatus;
+import com.example.restaurant.enums.TableStatus;
 import jakarta.persistence.*;
 
 import lombok.*;

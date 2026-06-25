@@ -6,6 +6,7 @@ import jakarta.persistence.Table;
 
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Getter
@@ -27,7 +28,7 @@ public class Menu extends BaseEntity {
     private String description;
 
     @Column(name = "price")
-    private double price;
+    private BigDecimal price;
 
     @Column(name = "available")
     private boolean available;

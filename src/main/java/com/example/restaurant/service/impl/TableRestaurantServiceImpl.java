@@ -4,7 +4,7 @@ import com.example.restaurant.dto.tableRestaurant.TableRestaurantRequest;
 import com.example.restaurant.dto.tableRestaurant.TableRestaurantResponse;
 import com.example.restaurant.dto.tableRestaurant.UpdateStatusRequest;
 import com.example.restaurant.entity.TableRestaurant;
-import com.example.restaurant.entity.enums.TableStatus;
+import com.example.restaurant.enums.TableStatus;
 import com.example.restaurant.exception.ResourceAlreadyExistsException;
 import com.example.restaurant.exception.ResourceNotFoundException;
 import com.example.restaurant.mapper.TableRestaurantMapper;

@@ -1,4 +1,3 @@
 package com.example.restaurant.mapper;
 
-public class OrderMenuService
-{}
+public class OrderMenuService {}

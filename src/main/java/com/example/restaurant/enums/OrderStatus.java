@@ -1,4 +1,4 @@
-package com.example.restaurant.entity.enums;
+package com.example.restaurant.enums;
 
 public enum OrderStatus {
     PENDING,

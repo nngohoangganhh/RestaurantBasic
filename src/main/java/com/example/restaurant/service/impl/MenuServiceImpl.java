@@ -6,6 +6,7 @@ import com.example.restaurant.entity.Menu;
 import com.example.restaurant.exception.ResourceAlreadyExistsException;
 import com.example.restaurant.exception.ResourceNotFoundException;
 import com.example.restaurant.mapper.MenuMapper;
+import com.example.restaurant.repository.CategoryRepository;
 import com.example.restaurant.repository.MenuRepository;
 import com.example.restaurant.service.MenuService;
 
@@ -23,6 +24,7 @@ public class MenuServiceImpl implements MenuService {
   
 
     private final MenuRepository menuRepository;
+    private final CategoryRepository categoryRepository;
     private final MenuMapper menuMapper;
 
     //tất cả menu
@@ -36,6 +38,7 @@ public class MenuServiceImpl implements MenuService {
     //tạo menu
     @Override
     public MenuResponse createMenu(MenuRequest request) {
+
         if (menuRepository.existsByName(request.getName()))
             throw new ResourceAlreadyExistsException(request.getName());
         Menu menu = new Menu();
@@ -50,8 +53,7 @@ public class MenuServiceImpl implements MenuService {
     // cập nhật
     @Override
     public MenuResponse updateMenu(MenuRequest request, UUID id) {
-        Menu menu =
-                menuRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Menu", id));
+        Menu menu = menuRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Menu", id));
 
         if (menuRepository.existsByNameAndIdNot(request.getName(), id)) {
             throw new ResourceAlreadyExistsException("Tên menu đã tồn tại");

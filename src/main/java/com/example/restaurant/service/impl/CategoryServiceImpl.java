@@ -3,6 +3,7 @@ package com.example.restaurant.service.impl;
 import com.example.restaurant.dto.category.CategoryRequest;
 import com.example.restaurant.dto.category.CategoryResponse;
 import com.example.restaurant.entity.Category;
+import com.example.restaurant.exception.BusinessException;
 import com.example.restaurant.exception.ResourceAlreadyExistsException;
 import com.example.restaurant.exception.ResourceNotFoundException;
 import com.example.restaurant.mapper.CategoryMapper;
@@ -13,6 +14,7 @@ import lombok.AllArgsConstructor;
 
 import org.springframework.stereotype.Service;
 
+import javax.swing.*;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -35,31 +37,26 @@ public class CategoryServiceImpl implements CategoryService {
     // Tạo mới danh mục
     @Override
     public CategoryResponse createCategory(CategoryRequest request) {
-        String name = request.getName().trim();
-        if (categoryRepository.existsByName(name)) throw new ResourceAlreadyExistsException(name);
-        Category category = new Category();
-        category.setName(name);
-        category.setDisplayOrder(request.getDisplayOrder());
-        category.setCreateAt(LocalDateTime.now());
-        category.setUpdateAt(LocalDateTime.now());
+        if (categoryRepository.existsByName(request.getName())){
+            throw new BusinessException("Danh mục" + request.getName()+ "đã tồn tại");
+        }
+        Category category =categoryMapper.toEntity(request);
+
         Category createCategory = categoryRepository.save(category);
+
         return categoryMapper.toResponse(createCategory);
     }
 
     // Sửa danh mục
     @Override
     public CategoryResponse updateCategory(CategoryRequest request, UUID id) {
-        Category category =
-                categoryRepository
-                        .findById(id)
-                        .orElseThrow(() -> new ResourceNotFoundException("Category", id));
-        String name = request.getName().trim();
-        if (categoryRepository.existsByNameAndIdNot(name, id)) {
-            throw new ResourceAlreadyExistsException("Tên category đã tồn tại");
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Danh mục", id));
+
+        if (!category.getName().equals(request.getName()) && categoryRepository.existsByName(request.getName())){
+              throw new BusinessException("Danh mục"+ request.getName() + "đã tồn tại");
         }
-        category.setName(name);
-        category.setDisplayOrder(request.getDisplayOrder());
-        category.setUpdateAt(LocalDateTime.now());
+        categoryMapper.toUpdate(category,request);
 
         Category updateCategory = categoryRepository.save(category);
         return categoryMapper.toResponse(updateCategory);
@@ -68,10 +65,9 @@ public class CategoryServiceImpl implements CategoryService {
     // Xóa danh mục
     @Override
     public void deleteCategory(UUID id) {
-        Category category =
-                categoryRepository
-                        .findById(id)
-                        .orElseThrow(() -> new ResourceNotFoundException("Category", id));
-        categoryRepository.delete(category);
+        if (!categoryRepository.existsById(id)){
+            throw new ResourceNotFoundException("Danh mục", id);
+        }
+        categoryRepository.deleteById(id);
     }
 }

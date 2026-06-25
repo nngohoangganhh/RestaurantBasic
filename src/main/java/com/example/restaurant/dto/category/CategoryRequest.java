@@ -8,6 +8,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
+
 public class CategoryRequest {
     @NotBlank(message = "Tên danh mục không được trống")
     private String name;

@@ -1,9 +1,7 @@
 package com.example.restaurant.dto.tableRestaurant;
 
-import com.example.restaurant.entity.enums.TableStatus;
-import jakarta.persistence.Column;
+import com.example.restaurant.enums.TableStatus;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
