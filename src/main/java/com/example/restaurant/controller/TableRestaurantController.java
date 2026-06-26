@@ -1,8 +1,9 @@
 package com.example.restaurant.controller;
 
-import com.example.restaurant.dto.tableRestaurant.TableRestaurantRequest;
-import com.example.restaurant.dto.tableRestaurant.TableRestaurantResponse;
+import com.example.restaurant.dto.tableRestaurant.TableRequest;
+import com.example.restaurant.dto.tableRestaurant.TableResponse;
 import com.example.restaurant.dto.tableRestaurant.UpdateStatusRequest;
+import com.example.restaurant.enums.TableStatus;
 import com.example.restaurant.service.impl.TableRestaurantServiceImpl;
 
 import jakarta.validation.Valid;
@@ -21,20 +22,23 @@ public class TableRestaurantController {
     private final TableRestaurantServiceImpl tableRestaurantServiceImpl;
 
     @GetMapping("/table")
-    public List<TableRestaurantResponse> getTableRestaurant() {
-        return tableRestaurantServiceImpl.getTableRestaurant();
+    public List<TableResponse> getTableRestaurant(TableStatus statusStr) {
+        return tableRestaurantServiceImpl.getTableRestaurant(statusStr);
     }
 
     @GetMapping("/table/{id}")
-    public TableRestaurantResponse findTable(@PathVariable UUID id) {
+    public TableResponse findTable(@PathVariable UUID id) {
         return tableRestaurantServiceImpl.findTable(id);
     }
+
     @PostMapping("/table")
-    public TableRestaurantResponse createTable(@Valid @RequestBody TableRestaurantRequest request) {
+    public TableResponse createTable(@Valid @RequestBody TableRequest request) {
         return tableRestaurantServiceImpl.createTable(request);
     }
+
     @PatchMapping("/table/{id}")
-    public TableRestaurantResponse updateStatus(@RequestBody UpdateStatusRequest request , @PathVariable UUID id ){
+    public TableResponse updateStatus(
+            @RequestBody UpdateStatusRequest request, @PathVariable UUID id) {
         return tableRestaurantServiceImpl.updateStatus(request,id);
     }
 

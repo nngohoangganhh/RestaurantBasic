@@ -1,6 +1,6 @@
 package com.example.restaurant.mapper;
 
-import com.example.restaurant.dto.tableRestaurant.TableRestaurantResponse;
+import com.example.restaurant.dto.tableRestaurant.TableResponse;
 import com.example.restaurant.entity.TableRestaurant;
 
 import org.springframework.stereotype.Component;
@@ -8,11 +8,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class TableRestaurantMapper {
 
-    public TableRestaurantResponse toResponse(TableRestaurant table) {
-        TableRestaurantResponse response = new TableRestaurantResponse();
+    public TableResponse toResponse(TableRestaurant table) {
+        if (table == null) {
+            return null;
+        }
+
+        TableResponse response = new TableResponse();
         response.setId(table.getId());
-        response.setStatus(table.getStatus());
         response.setTableNumber(table.getTableNumber());
+        response.setCapacity(table.getCapacity());
+        response.setStatus(table.getStatus());
+        response.setCreatedAt(table.getCreateAt());
+        response.setUpdatedAt(table.getUpdateAt());
         return response;
     }
 }

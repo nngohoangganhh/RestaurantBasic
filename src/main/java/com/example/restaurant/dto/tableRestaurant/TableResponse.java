@@ -1,18 +1,22 @@
 package com.example.restaurant.dto.tableRestaurant;
 
+
 import com.example.restaurant.enums.TableStatus;
-import jakarta.validation.constraints.NotBlank;
+
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 @Getter
 @Setter
-public class TableRestaurantRequest {
-    @NotBlank
+public class TableResponse {
+
+    private UUID id;
     private int tableNumber;
-
     private int capacity;
-
     private TableStatus status;
-
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

@@ -1,20 +1,21 @@
 package com.example.restaurant.service;
 
-import com.example.restaurant.dto.tableRestaurant.TableRestaurantRequest;
-import com.example.restaurant.dto.tableRestaurant.TableRestaurantResponse;
+import com.example.restaurant.dto.tableRestaurant.TableRequest;
+import com.example.restaurant.dto.tableRestaurant.TableResponse;
 import com.example.restaurant.dto.tableRestaurant.UpdateStatusRequest;
+import com.example.restaurant.enums.TableStatus;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface TableRestaurantService {
-     List<TableRestaurantResponse> getTableRestaurant();
+    public List<TableResponse> getTableRestaurant(TableStatus status);
 
-     TableRestaurantResponse findTable(UUID id);
+    TableResponse findTable(UUID id);
 
-     TableRestaurantResponse createTable(TableRestaurantRequest request);
+     TableResponse createTable(TableRequest request);
 
-    TableRestaurantResponse updateStatus(UpdateStatusRequest request, UUID id);
+    TableResponse updateStatus(UpdateStatusRequest request, UUID id);
 
 
 }

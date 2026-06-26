@@ -11,18 +11,11 @@ import java.util.UUID;
 
 @Component
 public class MenuMapper {
-//    private UUID id;
-//    private String name;
-//    private String description;
-//    private BigDecimal price;
-//    private UUID categoryId;
-//    private String categoryName;  // Tên danh mục (lấy từ category.name)
-//    private Boolean available;
-//    private LocalDateTime createdAt;
-//    private LocalDateTime updatedAt;
 
-
-    public MenuResponse toResponse(Menu menu){
+    public MenuResponse toResponse(Menu menu) {
+        if (menu == null){
+            return null;
+        }
         MenuResponse menuResponse = new MenuResponse();
         menuResponse.setId(menu.getId());
         menuResponse.setName(menu.getName());
@@ -32,5 +25,7 @@ public class MenuMapper {
         menuResponse.setUpdatedAt(menu.getCreateAt());
         menuResponse.setCreatedAt(menu.getCreateAt());
         return menuResponse;
+
+
     }
 }
